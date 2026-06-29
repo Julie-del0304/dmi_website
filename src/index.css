@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      transform: translateY(30px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 1s ease-out;
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.8s ease-out;
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s ease-out;
+    animation-fill-mode: both;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #5a168f;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  background-color: #f8f8fa;
+  padding-top: calc(var(--ticker-height, 0px) + var(--navbar-height, 0px));
+  overflow-x: hidden;
+}
+
+body.home-inline-header {
+  padding-top: 0;
+}
+
+img {
+  pointer-events: none;
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
+@layer components {
+  .content-image-frame {
+    @apply flex aspect-[4/3] items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300;
+  }
+
+  .content-image-frame:hover {
+    @apply shadow-lg;
+  }
+
+  .content-image {
+    @apply h-full w-full object-contain p-2;
+  }
+
+  .photo-card-image {
+    @apply h-full w-full object-cover object-center;
+  }
+}
+
+@layer base {
+  /* Force legacy blue/gray utility text colors into the purple branding tone */
+  .text-slate-900,
+  .text-slate-800,
+  .text-slate-700,
+  .text-slate-600,
+  .text-gray-900,
+  .text-gray-800,
+  .text-gray-700,
+  .text-gray-600,
+  .text-sky-600,
+  .text-sky-500,
+  .text-teal-600,
+  .text-teal-500 {
+    color: #5a168f !important;
+  }
+
+  .bg-sky-600,
+  .bg-sky-500,
+  .bg-teal-600,
+  .bg-teal-500 {
+    background-color: #5a168f !important;
+  }
+
+  .border-sky-600,
+  .border-sky-500,
+  .border-teal-600,
+  .border-teal-500 {
+    border-color: #5a168f !important;
+  }
+}
+
+/* Force 90% zoom on desktop view and ensure it fits the screen */
+@media screen and (min-width: 1024px) {
+  body {
+    zoom: 0.9;
+    width: 100%;
+    min-height: 100vh;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  html,
+  body,
+  #root {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  main,
+  section,
+  footer,
+  header,
+  article,
+  aside,
+  nav,
+  div {
+    min-width: 0;
+  }
+
+  section {
+    padding-top: clamp(2.5rem, 9vw, 4rem) !important;
+    padding-bottom: clamp(2.5rem, 9vw, 4rem) !important;
+  }
+
+  h1,
+  .text-6xl,
+  .text-5xl {
+    font-size: clamp(2rem, 10vw, 3rem) !important;
+    line-height: 1.08 !important;
+    overflow-wrap: anywhere;
+  }
+
+  h2,
+  .text-4xl {
+    font-size: clamp(1.6rem, 7.5vw, 2.25rem) !important;
+    line-height: 1.15 !important;
+    overflow-wrap: anywhere;
+  }
+
+  h3,
+  .text-3xl {
+    font-size: clamp(1.25rem, 6vw, 1.75rem) !important;
+    line-height: 1.2 !important;
+    overflow-wrap: anywhere;
+  }
+
+  p,
+  li,
+  span,
+  a,
+  button {
+    overflow-wrap: anywhere;
+  }
+
+  .whitespace-nowrap {
+    white-space: normal !important;
+  }
+
+  button,
+  a[role='button'],
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+  }
+
+  button,
+  .inline-flex,
+  .flex {
+    max-width: 100%;
+  }
+
+  table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    white-space: normal;
+  }
+
+  th,
+  td {
+    min-width: 9rem;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  .content-image-frame {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+@media screen and (max-width: 430px) {
+  .px-8 {
+    padding-left: 1rem !important;
+    padding-right: 1rem !important;
+  }
+
+  .py-20 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+  }
+
+  .gap-8 {
+    gap: 1.25rem !important;
+  }
+}
